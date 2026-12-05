@@ -1,4 +1,4 @@
-FROM node:21-bookworm
+FROM node:lts
 
 ARG BROWSER_DEB=""
 ARG BROWSER_PATH="/usr/bin/chromium"
@@ -16,8 +16,10 @@ ENV PUPPETEER_SKIP_CHROMIUM_DOWNLOAD 1
 ENV PUPPETEER_EXECUTABLE_PATH ${BROWSER_PATH}
 
 WORKDIR /beepboop
-COPY package.json package-lock.json ./
+RUN chown node:node /beepboop
+COPY --chown=node:node package.json package-lock.json ./
+USER node
 RUN npm ci
 
-COPY . .
+COPY --chown=node:node . .
 ENTRYPOINT ["npm", "start"]
