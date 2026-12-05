@@ -6,7 +6,7 @@ const SteamBrowserGuiApi =  {
 
 	rememberMe: (selectors) => {
 		let remember = document.querySelector(selectors.loginRememberMe);
-		if(remember.childElementCount == 0)
+		if(remember.getAttribute("aria-checked") !== "true")
 			remember.click();
 	},
 
@@ -15,8 +15,8 @@ const SteamBrowserGuiApi =  {
 		if(location.pathname.startsWith("/login")){
 			// On login page
 
-			const loginArea = document.querySelector(selectors.loginArea);
-			if(loginArea?.innerText?.startsWith("Error")){
+			const loginError = document.querySelector(selectors.loginError);
+			if(loginError?.innerText?.trim()){
 				return "login-error";
 			} else if(document.querySelector(selectors.steamGuardInput)){
 				return "login-guard";
@@ -82,9 +82,11 @@ const SteamBrowserGuiApi =  {
 	},
 
 	clearSteamGuard: (selectors) => {
-		document.querySelector(selectors.steamGuardInput)
-			.querySelectorAll("input")
-			.forEach(i => i.value = "");
+		const steamGuardInput = document.querySelector(selectors.steamGuardInput);
+		const inputs = steamGuardInput.matches("input")
+			? [steamGuardInput]
+			: steamGuardInput.querySelectorAll("input");
+		inputs.forEach(i => i.value = "");
 	},
 
 	reconnect: (selectors) => {

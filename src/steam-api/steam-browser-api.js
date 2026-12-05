@@ -8,15 +8,15 @@ import { EventEmitter } from "node:events";
 
 const selectors = {
 	// Steam login selectors:
-	loginArea: "[data-featuretarget=login]",
-	loginUsername: "[data-featuretarget=login] input[type=text]",
-	loginPassword: "[data-featuretarget=login] input[type=password]",
-	loginRememberMe: "[data-featuretarget=login] div[tabindex]",
+	loginArea: 'form:has(input[type="password"])',
+	loginUsername: 'form:has(input[type="password"]) input[type="text"]',
+	loginPassword: 'form:has(input[type="password"]) input[type="password"]',
+	loginRememberMe: 'form:has(input[type="password"]) [role="checkbox"]',
 	loginCaptcha: "#input_captcha", // Captcha selectors are probably wrong, haven't seen the captcha in a while...
 	loginCaptchaImg: "#captchaImg",
-	loginError: "[data-featuretarget=login] form > div:last-of-type:not(:first-of-type)",
-	loginButton: "[data-featuretarget=login] [type=submit]",
-	steamGuardInput: "[data-featuretarget=login] input + input + input + input + input",
+	loginError: 'form:has(input[type="password"]) > div:last-of-type',
+	loginButton: 'form:has(input[type="password"]) button[type="submit"]',
+	steamGuardInput: 'input[autocomplete="one-time-code"]',
 	// Steam Chat selectors:
 	loading: ".WaitingForInterFaceReadyContainer",
 	loaded: "#friendslist-container:not(:has(.WaitingForInterFaceReadyContainer))",
