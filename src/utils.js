@@ -1,7 +1,6 @@
 //@ts-check
 import http from "node:http";
 import https from "node:https";
-import url from "node:url";
 
 /**
  * @param {string} url_ 
@@ -10,7 +9,7 @@ import url from "node:url";
  */
 export function request(url_, options = {}){
 	return new Promise((resolve, reject) => {
-		let parsedUrl = url.parse(url_);
+		let parsedUrl = new URL(url_);
 		let provider = null
 		if(parsedUrl.protocol == "https:")
 			provider = https;
@@ -19,10 +18,7 @@ export function request(url_, options = {}){
 		if(provider == null)
 			return reject(new Error("No provider for protocol \"" + parsedUrl.protocol + "\""));
 
-		// For some reason puppeteer messes up https.require function, so it no longer takes url as string
-		options = Object.assign(options, parsedUrl);
-		
-		let request = provider.request(options, (result_) => {
+		let request = provider.request(parsedUrl, options, (result_) => {
 			/** @type {http.IncomingMessage & {body?: any}} */
 			let result = result_;
 			result.body = [];

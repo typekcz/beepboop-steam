@@ -1,7 +1,6 @@
 //@ts-check
 import http from "node:http";
 import https from "node:https";
-import url from "node:url";
 import Express from "express";
 import "express-async-errors";
 import BodyParser from "body-parser";
@@ -69,7 +68,7 @@ export default class WebApp {
 			if(!["127.0.0.1", "::1", "::ffff:127.0.0.1"].includes(req.socket.remoteAddress || ""))
 				return res.status(403).send("Nope").end();
 
-			let parsedUrl = url.parse(req.params.url);
+			let parsedUrl = new URL(req.params.url);
 			let provider = null
 			if(parsedUrl.protocol == "https:")
 				provider = https;
