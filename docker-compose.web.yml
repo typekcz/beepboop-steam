@@ -28,5 +28,5 @@ services:
     expose:
       - 5432
     volumes:
-      - ./db:/var/lib/postgresql/data
+      - ./db:/var/lib/postgresql
     restart: unless-stopped
